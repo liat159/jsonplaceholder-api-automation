@@ -7,18 +7,20 @@ It targets the public **JSONPlaceholder API** (https://jsonplaceholder.typicode.
 
 ## Project Structure
 
-
 api-automation-python/
-├── tests/ # CRUD tests with pytest and Allure
-│ ├── test_create_user.py
+├── tests/ # All API test cases
+│ ├── test_create_user.py # Positive CRUD tests
 │ ├── test_get_user.py
 │ ├── test_update_user.py
-│ └── test_delete_user.py
+│ ├── test_delete_user.py
+│ ├── test_negative_user.py # Negative tests (invalid input/endpoints)
+│ ├── test_edge_cases_user.py # Edge cases (non-existing users)
+│ └── test_parameterized_user.py # Parameterized tests with multiple payloads
 ├── utils/ # Helper modules
-│ ├── api_client.py # API client class
+│ ├── api_client.py # API client class with headers, retries, timeouts
 │ └── data_builder.py # Functions to build payloads
 ├── config.py # Base URL configuration
-├── requirements.txt # Dependencies
+├── requirements.txt # Python dependencies
 └── README.md
 
 
@@ -57,18 +59,28 @@ Serve Allure report (requires Allure CLI):
 allure serve allure-results
 
 
-
 Notes
-The API used is JSONPlaceholder (https://jsonplaceholder.typicode.com/).
 
-Supports CRUD operations: Create, Read, Update, Delete.
+The API used is JSONPlaceholder (https://jsonplaceholder.typicode.com/
+).
 
-POST, PUT, DELETE are mock operations: JSONPlaceholder returns simulated responses without persisting data.
+Includes CRUD tests for users.
+
+Negative tests check invalid inputs and endpoints.
+
+Edge cases handle non-existing users.
+
+Parameterized tests run the same test with multiple payloads.
+
+APIClient includes:
+
+Default headers (Content-Type: application/json)
+
+Retries on failed requests (500, 502, 503, 504)
+
+Timeout handling (5 seconds)
 
 All tests are annotated with Allure titles for better reporting.
 
-You can extend utils/APIClient with headers, authentication, retries, timeouts, logging, etc.
-
-Print statements in APIClient allow debugging endpoint URLs during test execution.
-
+POST, PUT, DELETE are mock operations: JSONPlaceholder returns simulated responses without persisting data.
 
